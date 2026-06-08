@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Database connection -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/hibernate-cache
+        </property>
+
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">Mrunali@19</property>
+
+        <!-- Dialect -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <!-- SQL logs -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Auto create tables -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- SECOND LEVEL CACHE -->
+
+        <property name="hibernate.cache.use_second_level_cache">true</property>
+        <property name="hibernate.cache.use_query_cache">true</property>
+
+        <property name="hibernate.cache.region.factory_class">
+            org.hibernate.cache.jcache.internal.JCacheRegionFactory
+        </property>
+
+        <property name="hibernate.jakarta.cache.provider">
+            org.ehcache.jsr107.EhcacheCachingProvider
+        </property>
+
+        <property name="hibernate.jakarta.cache.uri">
+            ehcache.xml
+        </property>
+
+        <!-- Enable statistics -->
+        <property name="hibernate.generate_statistics">true</property>
+
+        <!-- Entities -->
+        <!-- <mapping class="com.prowings.hibernate.cache.firstlevelcache.Employee"/>
+        <mapping class="com.prowings.hibernate.cache.secondlevelcache.Student"/> -->
+        
+        <mapping class="com.prowings.hibernate.query.Student"/>
+        
+
+    </session-factory>
+</hibernate-configuration>

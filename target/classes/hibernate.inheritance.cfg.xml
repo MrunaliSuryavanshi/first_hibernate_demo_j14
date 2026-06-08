@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Database connection settings -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/hibernate-inheritance
+        </property>
+
+        <property name="hibernate.connection.username">
+            root
+        </property>
+
+        <property name="hibernate.connection.password">
+            Mrunali@19
+        </property>
+
+        <!-- Dialect -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <!-- Show SQL -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Auto create table -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Mapping file -->
+ <!--   <mapping resource="student.hbm.xml"/> -->
+ 
+ 		<!-- <mapping class = "com.prowings.hibernate.inheritancedemo.Joined.Student" /> 
+        <mapping class = "com.prowings.hibernate.inheritancedemo.Joined.Person" /> 
+        <mapping class = "com.prowings.hibernate.inheritancedemo.Joined.Employee" />  -->
+        
+        <!-- <mapping class = "com.prowings.hibernate.inheritancedemo.singletable.Student" /> 
+        <mapping class = "com.prowings.hibernate.inheritancedemo.singletable.Person" /> 
+        <mapping class = "com.prowings.hibernate.inheritancedemo.singletable.Employee" /> --> 
+        
+        <mapping class = "com.prowings.hibernate.inheritancedemo.TablePerClass.Student" /> 
+        <mapping class = "com.prowings.hibernate.inheritancedemo.TablePerClass.Person" /> 
+        <mapping class = "com.prowings.hibernate.inheritancedemo.TablePerClass.Employee" />	
+ 
+
+    </session-factory>
+</hibernate-configuration>
